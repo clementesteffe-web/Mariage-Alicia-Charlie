@@ -350,7 +350,7 @@
 
   <!-- GALERIE PHOTO -->
   <section id="galerie" class="py-20 px-4 sm:px-6 max-w-5xl mx-auto">
-    <div class="text-center mb-12">
+    <div class="text-center mb-10">
       <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">
         Souvenirs du 29 mai 2027
       </span>
@@ -358,59 +358,37 @@
         Galerie Photo des Invités
       </h2>
       <p class="text-sm text-muted mt-3 max-w-xl mx-auto">
-        Appuyez sur le bouton ci-dessous pour choisir ou prendre une photo depuis votre téléphone et l'ajouter à la galerie.
+        Retrouvez toutes les photos partagées par les invités et déposez les vôtres directement dans notre espace partagé en haute qualité.
       </p>
     </div>
 
-    <div class="bg-white/95 border border-gold/25 rounded-2xl p-6 sm:p-8 shadow-xs mb-12 max-w-2xl mx-auto">
-      <form id="photo-upload-form" class="space-y-4">
-        <div>
-          <label
-            for="photo-file-input"
-            class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-gold/40 rounded-xl bg-cream/60 hover:bg-sageLight/40 cursor-pointer transition p-4 text-center"
-          >
-            <i class="fa-solid fa-cloud-arrow-up text-2xl text-sageDark mb-2"></i>
-            <span class="text-sm font-medium text-charcoal">
-              Appuyer ici pour choisir ou prendre une photo
-            </span>
-            <span class="text-xs text-muted mt-1">
-              Galerie, appareil photo ou fichiers
-            </span>
-            <span id="selected-file-name" class="text-xs text-sageDark font-semibold mt-2"></span>
-          </label>
+    <div class="bg-white/95 border border-gold/25 rounded-2xl p-6 sm:p-10 shadow-xs max-w-2xl mx-auto text-center">
+      <div class="w-14 h-14 rounded-full bg-sageLight text-sageDark flex items-center justify-center mx-auto mb-4 text-xl">
+        <i class="fa-brands fa-google-drive"></i>
+      </div>
 
-          <input
-            id="photo-file-input"
-            type="file"
-            accept="image/*"
-            class="mt-3 block w-full text-xs sm:text-sm text-charcoal file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-sage file:text-white hover:file:bg-sageDark cursor-pointer"
-            required
-          />
-        </div>
+      <h3 class="font-serif text-2xl sm:text-3xl text-charcoal">
+        Album &amp; Dépôt Photos Google Drive
+      </h3>
+      <p class="text-sm text-muted mt-2 max-w-lg mx-auto leading-relaxed">
+        Tous les invités et les mariés peuvent consulter les photos ajoutées et déposer leurs souvenirs de la journée.
+      </p>
 
-        <div id="photo-preview-wrapper" class="hidden text-center">
-          <img
-            id="photo-preview-img"
-            src=""
-            alt="Aperçu de la photo sélectionnée"
-            class="max-h-64 mx-auto rounded-xl object-cover border border-gold/20 shadow-xs"
-          />
-        </div>
+      <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+        <a
+          href="COLLEZ_VOTRE_LIEN_GOOGLE_DRIVE_ICI"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-sage hover:bg-sageDark text-white text-sm font-medium transition shadow-xs inline-flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-images"></i>
+          <span>Voir &amp; ajouter des photos</span>
+        </a>
+      </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input
-            id="guest-name-input"
-            type="text"
-            placeholder="Votre prénom"
-            class="w-full rounded-xl border border-gold/30 bg-cream/40 px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:border-sage"
-          />
-          <input
-            id="photo-caption-input"
-            type="text"
-            placeholder="Une petite légende (optionnel)"
-            class="w-full rounded-xl border border-gold/30 bg-cream/40 px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:border-sage"
-          />
-        </div>
-
-        <button
-      
+      <p class="text-xs text-muted/80 mt-5">
+        Astuce : vous pouvez sélectionner plusieurs photos en même temps depuis votre téléphone.
+      </p>
+    </div>
+  </section>
+  
