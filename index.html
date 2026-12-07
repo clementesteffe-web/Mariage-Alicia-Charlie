@@ -1,314 +1,416 @@
-```html
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alicia & Charlie — 29 Mai 2027 | Mariage & Mur Photo</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cormorant Garamond, Alex Brush & Montserrat -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- Font Awesome pour les icônes -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alicia &amp; Charlie — 29 mai 2027</title>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cream: '#FAF8F5',
-                        creamDark: '#F2EDE4',
-                        sage: '#7A8B7A',
-                        sageDark: '#5C6E5C',
-                        sageLight: '#E8EDE8',
-                        terracotta: '#C67D63',
-                        gold: '#C5A059',
-                        charcoal: '#2C2C2C',
-                        muted: '#6B6661'
-                    },
-                    fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        script: ['"Alex Brush"', 'cursive'],
-                        sans: ['"Montserrat"', 'sans-serif'],
-                    }
-                }
-            }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FAF8F5",
+            creamDark: "#F2EDE4",
+            charcoal: "#2C2A29",
+            muted: "#6E6A66",
+            sage: "#6F8272",
+            sageLight: "#E8EFE9",
+            sageDark: "#465749",
+            gold: "#B6965E"
+          },
+          fontFamily: {
+            serif: ["'Cormorant Garamond'", "Georgia", "serif"],
+            sans: ["'Plus Jakarta Sans'", "system-ui", "sans-serif"]
+          }
         }
-    </script>
-    <style>
-        body {
-            background-color: #FAF8F5;
-        }
-        .masonry-grid {
-            column-count: 1;
-            column-gap: 1.5rem;
-        }
-        @media (min-width: 640px) {
-            .masonry-grid { column-count: 2; }
-        }
-        @media (min-width: 1024px) {
-            .masonry-grid { column-count: 3; }
-        }
-        .masonry-item {
-            break-inside: avoid;
-            margin-bottom: 1.5rem;
-        }
-        .glass-nav {
-            background: rgba(250, 248, 245, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-            animation: fadeIn 0.6s ease-out forwards;
-        }
-    </style>
+      }
+    };
+  </script>
 </head>
-<body class="text-charcoal font-sans antialiased selection:bg-sage selection:text-white">
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-sageLight selection:text-sageDark">
 
-    <!-- Conteneur des notifications Toast -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="font-serif text-2xl sm:text-3xl italic text-charcoal tracking-wide">
+        Alicia &amp; Charlie
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-muted">
+        <a href="#programme" class="hover:text-charcoal transition">Programme</a>
+        <a href="#infos" class="hover:text-charcoal transition">Infos &amp; Hébergements</a>
+        <a href="#galerie" class="hover:text-charcoal transition">Galerie Photo</a>
+        <a href="#contact" class="hover:text-charcoal transition">Contact</a>
+      </nav>
+      <a
+        href="#galerie"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage hover:bg-sageDark text-white text-xs sm:text-sm font-medium transition shadow-xs"
+      >
+        <i class="fa-solid fa-camera"></i>
+        <span>Photos</span>
+      </a>
+    </div>
+  </header>
 
-    <!-- BARRE DE NAVIGATION -->
-    <nav class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-gold/20 transition-all">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Logo / Prénoms -->
-                <a href="#accueil" id="nav-couple-names" class="font-script text-3xl sm:text-4xl text-charcoal hover:text-sageDark transition">
-                    Alicia & Charlie
-                </a>
+  <!-- HERO & COMPTE À REBOURS -->
+  <section id="top" class="relative overflow-hidden py-16 sm:py-24 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-4">
+        Samedi 29 mai 2027
+      </p>
 
-                <!-- Liens Desktop -->
-                <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-muted">
-                    <a href="#accueil" class="hover:text-charcoal transition">Accueil</a>
-                    <a href="#programme" class="hover:text-charcoal transition">Programme</a>
-                    <a href="#infos" class="hover:text-charcoal transition">Infos & Hébergements</a>
-                    <a href="#galerie" class="px-4 py-2 rounded-full bg-sage text-white hover:bg-sageDark transition shadow-xs flex items-center gap-2">
-                        <i class="fa-solid fa-camera text-xs"></i>
-                        <span>Mur Photo</span>
-                    </a>
-                </div>
+      <!-- Illustration line-art inspirée de la couverture du faire-part -->
+      <div class="w-40 h-44 mx-auto mb-4 flex items-center justify-center">
+        <svg viewBox="0 0 180 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full text-charcoal">
+          <circle cx="90" cy="100" r="78" stroke="#B6965E" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4" />
+          <!-- Couple enlacé -->
+          <path d="M74 52C76 43 87 40 94 46C98 50 97 58 92 62C87 66 78 65 75 59" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M70 46H98" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M106 55C113 55 118 61 117 68C116 74 110 78 104 77" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M115 62C124 67 126 80 120 89" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M76 66C66 74 62 90 65 112L67 156" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M84 118L82 156" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M98 78C108 86 112 104 110 124L114 156" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M72 80C84 88 98 86 107 79" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M104 94C93 99 81 97 74 91" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <!-- Touches florales -->
+          <circle cx="52" cy="104" r="4" fill="#C97B84" fill-opacity="0.7" />
+          <circle cx="46" cy="113" r="3.5" fill="#9B8EC4" fill-opacity="0.7" />
+          <circle cx="57" cy="115" r="3.5" fill="#D9A441" fill-opacity="0.75" />
+          <path d="M52 118C48 128 50 138 55 145" stroke="#6F8272" stroke-width="1.5" stroke-linecap="round" />
+          <circle cx="122" cy="64" r="3.5" fill="#C97B84" fill-opacity="0.75" />
+          <circle cx="127" cy="73" r="3" fill="#9B8EC4" fill-opacity="0.75" />
+        </svg>
+      </div>
 
-                <!-- Boutons Droite (Personnalisation + Menu Mobile) -->
-                <div class="flex items-center gap-2">
-                    <button onclick="openAdminModal()" title="Gérer les photos & personnaliser" class="p-2.5 rounded-full text-muted hover:text-charcoal hover:bg-creamDark transition flex items-center gap-1.5 text-xs border border-gold/25">
-                        <i class="fa-solid fa-wand-magic-sparkles text-gold"></i>
-                        <span class="hidden sm:inline font-medium">Personnaliser</span>
-                    </button>
-                    <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-charcoal hover:bg-creamDark focus:outline-none" aria-label="Ouvrir le menu">
-                        <i class="fa-solid fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
+      <h1 class="font-serif text-5xl sm:text-7xl font-normal text-charcoal tracking-tight">
+        Alicia <span class="italic text-sageDark">&amp;</span> Charlie
+      </h1>
+      <p class="text-sm sm:text-base text-muted tracking-wide mt-3">
+        Mairie de La Rochelle &amp; Domaine du Bois — Saint-Laurent-de-la-Prée
+      </p>
+
+      <div class="w-16 h-px bg-gold/50 mx-auto my-8"></div>
+
+      <!-- Compte à rebours vers le 29 mai 2027 à 14h15 -->
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-lg mx-auto">
+        <div class="bg-white/90 rounded-2xl p-3 sm:p-4 shadow-xs border border-gold/25">
+          <span id="cd-days" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal block">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-muted">Jours</span>
         </div>
-
-        <!-- Menu Mobile Déroulant -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-gold/20 px-4 pt-2 pb-5 space-y-2 shadow-lg">
-            <a href="#accueil" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-creamDark">Accueil</a>
-            <a href="#programme" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-creamDark">Programme de la journée</a>
-            <a href="#infos" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-creamDark">Infos & Hébergements</a>
-            <a href="#galerie" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-sageDark bg-sageLight/70">
-                <i class="fa-solid fa-camera mr-2 text-gold"></i>Partager & Voir les Photos
-            </a>
+        <div class="bg-white/90 rounded-2xl p-3 sm:p-4 shadow-xs border border-gold/25">
+          <span id="cd-hours" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal block">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-muted">Heures</span>
         </div>
-    </nav>
+        <div class="bg-white/90 rounded-2xl p-3 sm:p-4 shadow-xs border border-gold/25">
+          <span id="cd-minutes" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal block">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-muted">Minutes</span>
+        </div>
+        <div class="bg-white/90 rounded-2xl p-3 sm:p-4 shadow-xs border border-gold/25">
+          <span id="cd-seconds" class="font-serif text-2xl sm:text-4xl font-semibold text-sageDark block">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-muted">Secondes</span>
+        </div>
+      </div>
 
-    <!-- SECTION 1 : HÉRO / ACCUEIL -->
-    <header id="accueil" class="relative pt-24 pb-16 sm:pt-32 sm:pb-24 overflow-hidden">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-            <!-- Illustration Line-Art Romantique inspirée de la couverture du faire-part -->
-            <div class="mx-auto w-48 h-48 sm:w-56 sm:h-56 mb-4 animate-fade-in">
-                <svg viewBox="0 0 260 260" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Illustration couple enlacé avec bouquet fleuri">
-                    <!-- Cercle fin papier coton -->
-                    <circle cx="130" cy="130" r="115" fill="#F2EDE4" fill-opacity="0.55" stroke="#C5A059" stroke-width="0.8" stroke-dasharray="3 4"/>
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+        <a
+          href="#programme"
+          class="w-full sm:w-auto px-7 py-3 rounded-full bg-white text-charcoal border border-gold/40 hover:bg-creamDark text-sm font-medium transition shadow-2xs"
+        >
+          Découvrir le programme
+        </a>
+        <a
+          href="#galerie"
+          class="w-full sm:w-auto px-7 py-3 rounded-full bg-sage hover:bg-sageDark text-white text-sm font-medium transition shadow-xs inline-flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-camera"></i>
+          <span>Partager des photos</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
-                    <!-- Bouquet champêtre tenu dans le dos du marié -->
-                    <g opacity="0.92">
-                        <path d="M90 112 Q68 128 50 144" stroke="#5C6E5C" stroke-width="1.4" stroke-linecap="round"/>
-                        <path d="M92 116 Q76 136 63 155" stroke="#5C6E5C" stroke-width="1.3" stroke-linecap="round"/>
-                        <path d="M88 109 Q62 116 42 126" stroke="#7A8B7A" stroke-width="1.3" stroke-linecap="round"/>
-                        <ellipse cx="72" cy="118" rx="7" ry="3.5" transform="rotate(-20 72 118)" fill="#5C6E5C"/>
-                        <ellipse cx="60" cy="140" rx="7" ry="3.5" transform="rotate(-45 60 140)" fill="#7A8B7A"/>
-                        <!-- Touches florales subtiles -->
-                        <circle cx="60" cy="126" r="5" fill="#9E6B7B" fill-opacity="0.85"/>
-                        <circle cx="80" cy="115" r="4.5" fill="#C67D63" fill-opacity="0.85"/>
-                        <circle cx="48" cy="131" r="4.5" fill="#E6B86A" fill-opacity="0.9"/>
-                        <circle cx="70" cy="144" r="4" fill="#FFFFFF" stroke="#C5A059" stroke-width="0.6"/>
-                        <circle cx="60" cy="154" r="3.8" fill="#7FA3C4" fill-opacity="0.85"/>
-                    </g>
+  <!-- MESSAGE DE BIENVENUE -->
+  <section class="py-12 bg-creamDark/60 border-y border-gold/20 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <i class="fa-solid fa-seedling text-sage text-xl mb-3"></i>
+      <p class="font-serif text-xl sm:text-2xl italic text-charcoal/90 leading-relaxed">
+        « Alicia et Charlie vous convient à leur mariage qui sera célébré le 29 mai 2027. Retrouvez ici tout le programme, les informations pratiques ainsi que notre galerie photo pour partager vos plus beaux souvenirs. »
+      </p>
+    </div>
+  </section>
 
-                    <!-- Petites fleurs dans la chevelure de la mariée -->
-                    <g opacity="0.92">
-                        <circle cx="164" cy="82" r="4.5" fill="#C67D63" fill-opacity="0.85"/>
-                        <circle cx="174" cy="98" r="4.5" fill="#E6B86A" fill-opacity="0.9"/>
-                        <circle cx="177" cy="114" r="3.8" fill="#7FA3C4" fill-opacity="0.85"/>
-                        <ellipse cx="174" cy="89" rx="5" ry="2.5" transform="rotate(30 174 89)" fill="#5C6E5C"/>
-                    </g>
+  <!-- PROGRAMME DE LA JOURNÉE -->
+  <section id="programme" class="py-20 px-4 sm:px-6 max-w-5xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">
+        Le déroulé du 29 mai 2027
+      </span>
+      <h2 class="font-serif text-4xl sm:text-5xl font-normal text-charcoal mt-2">
+        Programme de la journée
+      </h2>
+      <div class="w-16 h-0.5 bg-gold/40 mx-auto mt-4"></div>
+    </div>
 
-                    <!-- Silhouette Line-Art Couple Enlacé -->
-                    <g stroke="#2C2C2C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <!-- Chapeau du marié -->
-                        <path d="M106 60 C118 56, 138 56, 150 60"/>
-                        <path d="M113 58 L116 45 C122 42, 134 42, 140 45 L143 58"/>
-                        <path d="M114 54 C123 52, 133 52, 142 54" stroke-width="1"/>
-                        
-                        <!-- Visage & nuque marié -->
-                        <path d="M116 61 C114 71, 118 79, 125 82"/>
-                        <path d="M139 61 C142 66, 146 69, 151 70"/>
-                        
-                        <!-- Visage & chevelure de la mariée -->
-                        <path d="M136 69 C146 63, 161 67, 167 81 C173 95, 182 103, 179 118 C177 125, 171 128, 167 123"/>
-                        <path d="M158 81 C163 92, 167 104, 163 117" stroke-width="1.1"/>
-                        <path d="M134 80 C135 88, 141 92, 148 92"/>
+    <div class="space-y-8 max-w-3xl mx-auto">
+      <!-- Étape 1 : Mairie de La Rochelle -->
+      <div class="bg-white/90 rounded-2xl p-6 sm:p-8 border border-gold/25 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sageDark text-xs font-semibold">
+            14h15
+          </span>
+          <span class="text-xs text-muted">Cérémonie civile</span>
+        </div>
+        <h3 class="font-serif text-2xl sm:text-3xl text-charcoal">Mairie de La Rochelle</h3>
+        <p class="text-sm font-medium text-gold mt-1">
+          Place de l'Hôtel de Ville, 17000 La Rochelle
+        </p>
+        <p class="text-sm text-muted leading-relaxed mt-3">
+          Rendez-vous à la mairie de La Rochelle à 14 heures 15 pour célébrer notre union civile.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a
+            href="https://maps.google.com/?q=Mairie+de+La+Rochelle+Place+de+l+Hotel+de+Ville+17000+La+Rochelle"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sageLight hover:bg-sage text-sageDark hover:text-white text-xs font-medium transition"
+          >
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Google Maps</span>
+          </a>
+          <a
+            href="https://waze.com/ul?q=Mairie+de+La+Rochelle+17000+La+Rochelle"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-gold/30 hover:bg-creamDark text-charcoal text-xs font-medium transition"
+          >
+            <i class="fa-brands fa-waze"></i>
+            <span>Waze</span>
+          </a>
+        </div>
+      </div>
 
-                        <!-- Bras de la mariée autour des épaules du marié -->
-                        <path d="M152 102 C136 90, 120 81, 104 77 C98 76, 95 81, 100 85 C114 91, 131 100, 145 112"/>
-                        
-                        <!-- Buste & chemise du marié -->
-                        <path d="M107 86 C99 102, 98 127, 102 148"/>
-                        <path d="M125 98 C123 117, 125 135, 129 148"/>
-                        <!-- Bras du marié enlaçant la taille -->
-                        <path d="M127 118 C135 131, 145 139, 155 140 C160 140, 161 135, 156 132 C148 130, 140 124, 135 114"/>
-                        
-                        <!-- Ceinture & pantalon -->
-                        <path d="M102 148 C115 151, 129 151, 141 148"/>
-                        <path d="M102 154 C115 157, 129 157, 141 154"/>
-                        <line x1="115" y1="149" x2="115" y2="155"/>
-                        <line x1="129" y1="149" x2="129" y2="155"/>
-                        <path d="M102 154 L99 198"/>
-                        <path d="M123 170 L123 198"/>
-                        <path d="M141 154 L144 198"/>
+      <!-- Étape 2 : Cérémonie laïque & Vin d'honneur au Domaine du Bois -->
+      <div class="bg-white/90 rounded-2xl p-6 sm:p-8 border border-gold/25 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sageDark text-xs font-semibold">
+            16h00
+          </span>
+          <span class="text-xs text-muted">Cérémonie laïque &amp; Vin d'honneur</span>
+        </div>
+        <h3 class="font-serif text-2xl sm:text-3xl text-charcoal">Domaine du Bois</h3>
+        <p class="text-sm font-medium text-gold mt-1">
+          314 Route des Deux Roches, 17450 Saint-Laurent-de-la-Prée
+        </p>
+        <p class="text-sm text-muted leading-relaxed mt-3">
+          Poursuivons la célébration lors de notre cérémonie laïque au Domaine du Bois à 16 heures, suivie du vin d'honneur à l'issue des cérémonies.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a
+            href="https://maps.google.com/?q=314+Route+des+Deux+Roches+17450+Saint-Laurent-de-la-Pree"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sageLight hover:bg-sage text-sageDark hover:text-white text-xs font-medium transition"
+          >
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Google Maps</span>
+          </a>
+          <a
+            href="https://waze.com/ul?q=314+Route+des+Deux+Roches+17450+Saint-Laurent-de-la-Pree"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-gold/30 hover:bg-creamDark text-charcoal text-xs font-medium transition"
+          >
+            <i class="fa-brands fa-waze"></i>
+            <span>Waze</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-                        <!-- Robe de la mariée -->
-                        <path d="M145 112 C141 127, 143 143, 147 156 L154 198"/>
-                        <path d="M161 108 C167 133, 173 166, 178 198"/>
-                        <circle cx="155" cy="149" r="0.8" fill="#2C2C2C"/>
-                        <circle cx="162" cy="160" r="0.8" fill="#2C2C2C"/>
-                        <circle cx="157" cy="171" r="0.8" fill="#2C2C2C"/>
-                        <circle cx="166" cy="181" r="0.8" fill="#2C2C2C"/>
-                    </g>
-                </svg>
-            </div>
+  <!-- INFOS PRATIQUES & HÉBERGEMENTS -->
+  <section id="infos" class="py-20 bg-creamDark/50 border-y border-gold/20 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">
+          Pour préparer votre venue
+        </span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-normal text-charcoal mt-2">
+          Informations pratiques
+        </h2>
+        <div class="w-16 h-0.5 bg-gold/40 mx-auto mt-4"></div>
+      </div>
 
-            <p class="uppercase tracking-[0.25em] text-xs sm:text-sm text-sageDark font-semibold mb-3 animate-fade-in">
-                Nous nous disons Oui
+      <!-- Dress code -->
+      <div class="bg-white/95 rounded-2xl p-6 sm:p-8 border border-gold/25 shadow-xs mb-10 text-center max-w-3xl mx-auto">
+        <span class="text-xs uppercase tracking-[0.2em] text-sageDark font-semibold">
+          Dress code
+        </span>
+        <p class="font-serif text-2xl sm:text-3xl italic text-charcoal mt-2">
+          « Le blanc est réservé à la mariée... le reste de l'arc-en-ciel est pour vous ! »
+        </p>
+        <div class="flex items-center justify-center gap-2 mt-5" aria-hidden="true">
+          <span class="w-6 h-6 rounded-full bg-rose-400/80 border border-black/10"></span>
+          <span class="w-6 h-6 rounded-full bg-amber-400/80 border border-black/10"></span>
+          <span class="w-6 h-6 rounded-full bg-emerald-500/80 border border-black/10"></span>
+          <span class="w-6 h-6 rounded-full bg-sky-400/80 border border-black/10"></span>
+          <span class="w-6 h-6 rounded-full bg-violet-400/80 border border-black/10"></span>
+        </div>
+      </div>
+
+      <!-- Hébergements à proximité -->
+      <h3 class="font-serif text-2xl sm:text-3xl text-charcoal text-center mb-6">
+        Hébergements à proximité
+      </h3>
+      <p class="text-sm text-muted text-center max-w-2xl mx-auto mb-8">
+        Nous vous conseillons de réserver votre hébergement dès que possible.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-gold/25 shadow-xs flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-medium text-sageDark bg-sageLight px-3 py-1 rounded-full mb-3">
+              À 10 min à pied
+            </span>
+            <h4 class="font-serif text-2xl text-charcoal">Gîte La Roche des Bois</h4>
+            <p class="text-xs text-muted mt-2 leading-relaxed">
+              Route des Deux Roches<br />
+              17450 Saint-Laurent-de-la-Prée
             </p>
-            
-            <h1 id="hero-names" class="font-script text-6xl sm:text-8xl md:text-9xl text-charcoal leading-none mb-4 animate-fade-in">
-                Alicia <span class="text-gold text-5xl sm:text-7xl">et</span> Charlie
-            </h1>
+          </div>
+          <a
+            href="https://maps.google.com/?q=Route+des+Deux+Roches+17450+Saint-Laurent-de-la-Pree"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-sageDark hover:underline"
+          >
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Voir l'itinéraire</span>
+          </a>
+        </div>
 
-            <div class="flex items-center justify-center gap-4 my-5">
-                <span class="h-px w-12 sm:w-20 bg-gold/50"></span>
-                <p id="hero-date-text" class="font-serif text-xl sm:text-2xl italic text-charcoal">
-                    Samedi 29 Mai 2027
-                </p>
-                <span class="h-px w-12 sm:w-20 bg-gold/50"></span>
-            </div>
-
-            <p id="hero-location-text" class="text-sm sm:text-base text-muted tracking-wide mb-10">
-                Mairie de La Rochelle & Domaine du Bois — Saint-Laurent-de-la-Prée
+        <div class="bg-white rounded-2xl p-6 border border-gold/25 shadow-xs flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-medium text-sageDark bg-sageLight px-3 py-1 rounded-full mb-3">
+              À 7 min en voiture
+            </span>
+            <h4 class="font-serif text-2xl text-charcoal">Camping le Lagon de la Prée</h4>
+            <p class="text-xs text-muted mt-2 leading-relaxed">
+              308 Rue du Petit Liron<br />
+              17450 Saint-Laurent-de-la-Prée
             </p>
-
-            <!-- Compte à rebours en direct jusqu'au 29 mai 2027 à 14h15 -->
-            <div class="grid grid-cols-4 gap-2 sm:gap-5 max-w-lg mx-auto mb-10">
-                <div class="bg-white/90 rounded-2xl p-3 sm:p-4 shadow-xs border border-gold/25">
-                    <span id="cd-days" class="block font-serif text-2xl sm:text-4xl font-semibold text-charcoal">00</span>
-                    <span class="text-[10px] sm:text-xs uppercase tracking-wider text-muted">Jours</span>
-                </div>
-                <div class="bg-white/90 rounded-2xl p-3 sm:p-4 shadow-xs border border-gold/25">
-                    <span id="cd-hours" class="block font-serif text-2xl sm:text-4xl font-semibold text-charcoal">00</span>
-                    <span class="text-[10px] sm:text-xs uppercase tracking-wider text-muted">Heures</span>
-                </div>
-                <div class="bg-white/90 rounded-2xl p-3 sm:p-4 shadow-xs border border-gold/25">
-                    <span id="cd-minutes" class="block font-serif text-2xl sm:text-4xl font-semibold text-charcoal">00</span>
-                    <span class="text-[10px] sm:text-xs uppercase tracking-wider text-muted">Minutes</span>
-                </div>
-                <div class="bg-white/90 rounded-2xl p-3 sm:p-4 shadow-xs border border-gold/25">
-                    <span id="cd-seconds" class="block font-serif text-2xl sm:text-4xl font-semibold text-sageDark">00</span>
-                    <span class="text-[10px] sm:text-xs uppercase tracking-wider text-muted">Secondes</span>
-                </div>
-            </div>
-
-            <!-- Boutons d'action principaux (Programme & Mur Photo uniquement) -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-                <a href="#programme" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-charcoal border border-gold/40 font-medium shadow-xs hover:bg-creamDark transition flex items-center justify-center gap-2">
-                    <i class="fa-regular fa-calendar text-gold"></i>
-                    <span>Découvrir le Programme</span>
-                </a>
-                <a href="#galerie" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-sage text-white font-medium shadow-sm hover:bg-sageDark transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-camera"></i>
-                    <span>Partager des Photos</span>
-                </a>
-            </div>
+          </div>
+          <a
+            href="https://maps.google.com/?q=308+Rue+du+Petit+Liron+17450+Saint-Laurent-de-la-Pree"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-sageDark hover:underline"
+          >
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Voir l'itinéraire</span>
+          </a>
         </div>
-    </header>
 
-    <!-- MOT DE BIENVENUE -->
-    <section class="py-12 bg-creamDark/60 border-y border-gold/20">
-        <div class="max-w-3xl mx-auto px-6 text-center">
-            <i class="fa-solid fa-leaf text-sage text-xl mb-4"></i>
-            <p id="welcome-message" class="font-serif text-xl sm:text-2xl italic text-charcoal/90 leading-relaxed">
-                « Alicia et Charlie vous convient à leur mariage qui sera célébré le 29 mai 2027. Retrouvez ici tout le programme, les informations pratiques ainsi que notre mur photo collaboratif pour partager vos plus beaux souvenirs de la journée ! »
+        <div class="bg-white rounded-2xl p-6 border border-gold/25 shadow-xs flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-medium text-sageDark bg-sageLight px-3 py-1 rounded-full mb-3">
+              À 11 min en voiture
+            </span>
+            <h4 class="font-serif text-2xl text-charcoal">Hôtel Inn Design Rochefort</h4>
+            <p class="text-xs text-muted mt-2 leading-relaxed">
+              Rue du Brillouet<br />
+              17300 Rochefort
             </p>
+          </div>
+          <a
+            href="https://maps.google.com/?q=Rue+du+Brillouet+17300+Rochefort"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-sageDark hover:underline"
+          >
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Voir l'itinéraire</span>
+          </a>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- SECTION 2 : PROGRAMME DE LA JOURNÉE -->
-    <section id="programme" class="py-20 px-4 sm:px-6 max-w-5xl mx-auto">
-        <div class="text-center mb-16">
-            <span class="uppercase tracking-[0.2em] text-xs text-gold font-semibold">Le Déroulé du 29 Mai 2027</span>
-            <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal mt-2">Programme de la Journée</h2>
-            <div class="w-16 h-0.5 bg-gold/40 mx-auto mt-4"></div>
+  <!-- GALERIE PHOTO -->
+  <section id="galerie" class="py-20 px-4 sm:px-6 max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">
+        Souvenirs du 29 mai 2027
+      </span>
+      <h2 class="font-serif text-4xl sm:text-5xl font-normal text-charcoal mt-2">
+        Galerie Photo des Invités
+      </h2>
+      <p class="text-sm text-muted mt-3 max-w-xl mx-auto">
+        Appuyez sur le bouton ci-dessous pour choisir ou prendre une photo depuis votre téléphone et l'ajouter à la galerie.
+      </p>
+    </div>
+
+    <div class="bg-white/95 border border-gold/25 rounded-2xl p-6 sm:p-8 shadow-xs mb-12 max-w-2xl mx-auto">
+      <form id="photo-upload-form" class="space-y-4">
+        <div>
+          <label
+            for="photo-file-input"
+            class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-gold/40 rounded-xl bg-cream/60 hover:bg-sageLight/40 cursor-pointer transition p-4 text-center"
+          >
+            <i class="fa-solid fa-cloud-arrow-up text-2xl text-sageDark mb-2"></i>
+            <span class="text-sm font-medium text-charcoal">
+              Appuyer ici pour choisir ou prendre une photo
+            </span>
+            <span class="text-xs text-muted mt-1">
+              Galerie, appareil photo ou fichiers
+            </span>
+            <span id="selected-file-name" class="text-xs text-sageDark font-semibold mt-2"></span>
+          </label>
+
+          <input
+            id="photo-file-input"
+            type="file"
+            accept="image/*"
+            class="mt-3 block w-full text-xs sm:text-sm text-charcoal file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-sage file:text-white hover:file:bg-sageDark cursor-pointer"
+            required
+          />
         </div>
 
-        <div class="relative border-l-2 border-sage/35 ml-4 sm:ml-1/2 sm:left-1/2 space-y-12">
-            <!-- Étape 1 : Mairie de La Rochelle -->
-            <div class="relative pl-8 sm:pl-0">
-                <div class="sm:w-1/2 sm:pr-12 sm:text-right sm:-ml-[50%]">
-                    <span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sageDark text-xs font-semibold mb-2">14h15</span>
-                    <h3 class="font-serif text-2xl font-semibold text-charcoal">Cérémonie Civile</h3>
-                    <p class="text-sm font-medium text-gold mb-1">Mairie de La Rochelle — Place de l'Hôtel de Ville, 17000 La Rochelle</p>
-                    <p class="text-sm text-muted leading-relaxed mb-3">Rendez-vous à la mairie de La Rochelle à 14 heures 15 pour célébrer notre union civile.</p>
-                    <div class="flex sm:justify-end gap-2">
-                        <a href="https://maps.google.com/?q=Mairie+de+La+Rochelle+Place+de+l'Hotel+de+Ville+17000+La+Rochelle" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-gold/30 text-xs text-charcoal hover:bg-creamDark transition">
-                            <i class="fa-solid fa-location-dot text-sageDark"></i> Google Maps
-                        </a>
-                        <a href="https://waze.com/ul?q=Mairie+de+La+Rochelle+17000+La+Rochelle" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-gold/30 text-xs text-charcoal hover:bg-creamDark transition">
-                            <i class="fa-brands fa-waze text-sageDark"></i> Waze
-                        </a>
-                    </div>
-                </div>
-                <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-sage border-4 border-cream shadow-xs"></div>
-            </div>
+        <div id="photo-preview-wrapper" class="hidden text-center">
+          <img
+            id="photo-preview-img"
+            src=""
+            alt="Aperçu de la photo sélectionnée"
+            class="max-h-64 mx-auto rounded-xl object-cover border border-gold/20 shadow-xs"
+          />
+        </div>
 
-            <!-- Étape 2 : Cérémonie Laïque au Domaine du Bois -->
-            <div class="relative pl-8 sm:pl-12">
-                <div class="sm:w-1/2">
-                    <span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sageDark text-xs font-semibold mb-2">16h00</span>
-                    <h3 class="font-serif text-2xl font-semibold text-charcoal">Cérémonie Laïque</h3>
-                    <p class="text-sm font-medium text-gold mb-1">Domaine du Bois — 314 Route des Deux Roches, 17450 Saint-Laurent-de-la-Prée</p>
-                    <p class="text-sm text-muted leading-relaxed mb-3">Nous poursuivrons la célébration lors de notre cérémonie laïque au cœur du Domaine du Bois à 16 heures.</p>
-                    <div class="flex gap-2">
-                        <a href="https://maps.google.com/?q=314+Route+des+Deux+Roches+17450+Saint-Laurent-de-la-Pree" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-gold/30 text-xs text-charcoal hover:bg-creamDark transition">
-                            <i class="fa-solid fa-location-dot text-gold"></i> Google Maps
-                        </a>
-                        <a href="https://waze.com/ul?q=314+Route+des+Deux+Roches+17450+Saint-Laurent-de-la-Pree" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-gold/30 text-xs text-charcoal hover:bg-creamDark transition">
-                            <i class="fa-brands fa-waze text-gold"></i> Waze
-                        </a>
-                    </div>
-                </div>
-                <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-gold border-4 border-cream shadow-xs"></div>
-            </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input
+            id="guest-name-input"
+            type="text"
+            placeholder="Votre prénom"
+            class="w-full rounded-xl border border-gold/30 bg-cream/40 px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:border-sage"
+          />
+          <input
+            id="photo-caption-input"
+            type="text"
+            placeholder="Une petite légende (optionnel)"
+            class="w-full rounded-xl border border-gold/30 bg-cream/40 px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:border-sage"
+          />
+        </div>
 
-            <!-- Étape 3 : Vin d'honneur -->
-            <div class="relative pl-8 sm:pl-0">
-                <div class="sm:w-1/2 sm:pr-12 sm:text-right sm:-ml-[50%]">
-                    <span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sageDark text-xs font-semibold mb-2">À l'issue des cérémonies</span>
-                    <h3 class="font-serif text-2xl font-semibold text-charcoal">Vin d'Honneur & Réception</h
+        <button
+      
